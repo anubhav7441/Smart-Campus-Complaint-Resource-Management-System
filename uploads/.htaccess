@@ -1,0 +1,32 @@
+# ============================================================
+# Smart Campus — Uploads Directory Protection
+# File: /uploads/.htaccess
+#
+# CRITICAL: This file prevents uploaded files from being
+# executed as PHP scripts — a common attack vector.
+# ============================================================
+
+# Deny PHP execution in this directory
+<FilesMatch "\.php[0-9]?$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Also block other executable types
+<FilesMatch "\.(php|php3|php4|php5|php7|php8|phtml|phar|pl|py|rb|cgi|sh|asp|aspx|jsp)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Disable script execution
+Options -ExecCGI
+RemoveHandler .php .php3 .php4 .php5 .phtml .phar
+
+# Allow only image and document files through
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|pdf|doc|docx)$">
+  Order allow,deny
+  Allow from all
+</FilesMatch>
+
+# No directory listing
+Options -Indexes

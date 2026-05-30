@@ -1,0 +1,32 @@
+# Smart Campus — .gitignore
+
+# Dependencies
+/vendor/
+
+# Uploaded files (don't commit user data)
+/uploads/complaints/*
+/uploads/profiles/*
+!/uploads/complaints/.gitkeep
+!/uploads/profiles/.gitkeep
+
+# Logs
+/logs/*.log
+!/logs/.gitkeep
+
+# Environment / local config overrides
+config/local.php
+config/.env
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Composer lock (keep for reproducible builds, remove line if preferred)
+# composer.lock

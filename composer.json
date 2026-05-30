@@ -1,0 +1,19 @@
+{
+  "name": "smart-campus/cms",
+  "description": "Smart Campus Complaint & Resource Management System",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "autoload": {
+    "psr-4": {
+      "SmartCampus\\": "src/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}
